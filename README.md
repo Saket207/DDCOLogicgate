@@ -2,7 +2,7 @@
 
 An interactive web application for learning digital logic and Boolean algebra through hands-on circuit building.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+
 ![React](https://img.shields.io/badge/React-18.2.0-blue.svg)
 ![Vite](https://img.shields.io/badge/Vite-4.4.5-purple.svg)
 
@@ -39,8 +39,8 @@ An interactive web application for learning digital logic and Boolean algebra th
 
 ### Installation
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/logic-gate-simulator.git
+# Download the project
+
 
 # Navigate to project directory
 cd logic-gate-simulator
@@ -154,11 +154,9 @@ src/
 
 We welcome contributions! Here's how to get started:
 
-1. **Fork the repository**
-2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
-3. **Commit changes**: `git commit -m 'Add amazing feature'`
-4. **Push to branch**: `git push origin feature/amazing-feature`
-5. **Open a Pull Request**
+1. **Create a feature branch**: `git checkout -b feature/amazing-feature`
+2. **Commit changes**: `git commit -m 'Add amazing feature'`
+3. **Push to branch**: `git push origin feature/amazing-feature`
 
 ### Development Guidelines
 - Follow React best practices
@@ -166,9 +164,7 @@ We welcome contributions! Here's how to get started:
 - Test new features thoroughly
 - Update documentation as needed
 
-## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 

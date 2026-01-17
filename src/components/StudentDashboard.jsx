@@ -19,6 +19,14 @@ export default function StudentDashboard({ isOpen, onClose, onImportCircuit }) {
             snapshot.forEach((doc) => {
                 fetchedChallenges.push({ id: doc.id, ...doc.data() });
             });
+
+            // Client-side sort by createdAt descending
+            fetchedChallenges.sort((a, b) => {
+                const dateA = new Date(a.createdAt || 0);
+                const dateB = new Date(b.createdAt || 0);
+                return dateB - dateA;
+            });
+
             setChallenges(fetchedChallenges);
         }, (error) => {
             console.error("Error fetching challenges: ", error);
@@ -33,6 +41,35 @@ export default function StudentDashboard({ isOpen, onClose, onImportCircuit }) {
         onClose();
     };
 
+    // Manual refresh function
+    const handleRefresh = async () => {
+        try {
+            setNotification({ show: true, message: 'Refreshing challenges...', type: 'info' });
+            const q = query(collection(db, "challenges"));
+            const snapshot = await getDocs(q);
+            const fetchedChallenges = [];
+            snapshot.forEach((doc) => {
+                fetchedChallenges.push({ id: doc.id, ...doc.data() });
+            });
+
+            // Client-side sort by createdAt descending
+            fetchedChallenges.sort((a, b) => {
+                const dateA = new Date(a.createdAt || 0);
+                const dateB = new Date(b.createdAt || 0);
+                return dateB - dateA;
+            });
+
+            setChallenges(fetchedChallenges);
+            setNotification({ show: true, message: `Found ${fetchedChallenges.length} challenges.`, type: 'success' });
+
+            // Auto hide notification
+            setTimeout(() => setNotification(prev => ({ ...prev, show: false })), 3000);
+        } catch (error) {
+            console.error("Error refreshing challenges: ", error);
+            setNotification({ show: true, message: 'Error refreshing: ' + error.message, type: 'error' });
+        }
+    };
+
     if (!isOpen) return null;
 
     return (
@@ -40,22 +77,34 @@ export default function StudentDashboard({ isOpen, onClose, onImportCircuit }) {
             <div className="teacher-dashboard">
                 <div className="teacher-dashboard-header">
                     <h2>🎒 Student Dashboard</h2>
-                    <button className="close-button" onClick={onClose}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-                            <line x1="18" y1="6" x2="6" y2="18" />
-                            <line x1="6" y1="6" x2="18" y2="18" />
-                        </svg>
-                    </button>
+                    <div style={{ display: 'flex', gap: '10px' }}>
+                        <button
+                            className="action-btn small"
+                            onClick={handleRefresh}
+                            title="Refresh List"
+                        >
+                            🔄 Refresh
+                        </button>
+                        <button className="close-button" onClick={onClose}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div className="teacher-dashboard-content">
-                    <div className="challenges-grid">
+                    <div className="challenges-list">
                         {challenges.length === 0 ? (
                             <div className="empty-state">
                                 <p>No challenges available right now.</p>
                                 <p style={{ fontSize: '0.9em', color: '#94a3b8' }}>
                                     (If you are a student, ask your teacher to create one.)
                                 </p>
+                                <button className="action-btn small" onClick={handleRefresh} style={{ marginTop: '10px' }}>
+                                    🔄 Try Refreshing
+                                </button>
                             </div>
                         ) : (
                             challenges.map(challenge => (
@@ -84,29 +133,18 @@ export default function StudentDashboard({ isOpen, onClose, onImportCircuit }) {
                     </div>
                 </div>
 
-                {/* Debug Info Section */}
-                <div style={{ padding: '10px', fontSize: '0.8em', color: '#666', borderTop: '1px solid #eee' }}>
-                    <p>Debug Status: {challenges.length} challenges found.</p>
-                    <button
-                        onClick={async () => {
-                            try {
-                                alert("Starting diagnostic...");
-                                const q = query(collection(db, "challenges"));
-                                const snap = await getDocs(q);
-                                alert(`Diagnostic Result: Found ${snap.size} documents in 'challenges' collection.`);
-                            } catch (e) {
-                                alert(`Diagnostic Error: ${e.message}`);
-                            }
-                        }}
-                        style={{ padding: '5px', background: '#e2e8f0', border: '1px solid #cbd5e1', cursor: 'pointer', marginTop: '10px' }}
-                    >
-                        🔍 Run Diagnostics (Manual)
-                    </button>
-                    {notification.show && notification.type === 'error' && (
-                        <p style={{ color: 'red' }}>Error: {notification.message}</p>
-                    )}
-                </div>
+                {/* Debug Info Section - Hidden if no errors/issues to keep UI clean, but kept logic slightly visible if notification error */}
+                {notification.show && (
+                    <div className={`notification ${notification.type}`} style={{ position: 'absolute', bottom: '20px', left: '20px', right: '20px' }}>
+                        {notification.message}
+                        <button
+                            style={{ background: 'none', border: 'none', float: 'right', cursor: 'pointer' }}
+                            onClick={() => setNotification(prev => ({ ...prev, show: false }))}
+                        >✕</button>
+                    </div>
+                )}
             </div>
         </div>
     );
+
 }

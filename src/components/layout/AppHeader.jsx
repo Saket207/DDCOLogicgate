@@ -41,16 +41,15 @@ const AppHeader = ({
           <button onClick={loadCircuit} className="nav-button">Load</button>
           <button onClick={clearCircuit} className="nav-button">Clear</button>
           <button onClick={exportCircuit} className="nav-button share-button">Share</button>
-          {userRole === 'teacher' && (
-            <button onClick={openTeacherDashboard} className="nav-button teacher-button">
-              🎓 Teacher
-            </button>
-          )}
-          {userRole === 'student' && (
-            <button onClick={openStudentDashboard} className="nav-button student-button" style={{ backgroundColor: '#10b981' }}>
-              🎒 Dashboard
-            </button>
-          )}
+          {/* Teacher Dashboard Button - Always visible for now */}
+          <button onClick={openTeacherDashboard} className="nav-button teacher-button">
+            🎓 Teacher
+          </button>
+
+          {/* Student Dashboard Button - Always visible for now */}
+          <button onClick={openStudentDashboard} className="nav-button student-button" style={{ backgroundColor: '#10b981' }}>
+            🎒 Dashboard
+          </button>
           <button onClick={onLogout} className="nav-button logout-button" style={{ backgroundColor: '#ef4444' }}>
             Log Out
           </button>

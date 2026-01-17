@@ -22,7 +22,6 @@
     "STEM"
   ],
   "author": "",
-  "license": "MIT",
   "dependencies": {
     "@hckrnews/logic-gates": "^2.0.4",
     "boolean-expressions": "^1.1.1",
